@@ -11,595 +11,717 @@ public class HomeController {
     public String home() {
         return """
             <!DOCTYPE html>
-            <html>
+            <html lang="en">
             <head>
-                <title>Zoo Management REST API - Project Defence</title>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>🐘 Zoo Management System - CRUD Interface</title>
                 <style>
-                    body { 
-                        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-                        margin: 0; 
+                    * {
+                        margin: 0;
                         padding: 0;
-                        background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+                        box-sizing: border-box;
+                        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    }
+
+                    body {
+                        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+                        padding: 25px;
                         min-height: 100vh;
-                        color: #333;
                     }
-                    .container { 
-                        max-width: 1200px; 
-                        margin: 0 auto; 
-                        background: rgba(255, 255, 255, 0.95); 
-                        padding: 40px; 
-                        border-radius: 20px; 
-                        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-                        margin-top: 30px;
-                        margin-bottom: 30px;
+
+                    .container {
+                        max-width: 1400px;
+                        margin: 0 auto;
+                        background: rgba(255, 255, 255, 0.95);
+                        border-radius: 30px;
+                        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.25);
+                        padding: 35px;
+                        backdrop-filter: blur(10px);
+                        border: 1px solid #81c784;
                     }
-                    .header {
+
+                    header {
                         text-align: center;
-                        padding-bottom: 30px;
-                        border-bottom: 2px solid #eaeaea;
-                        margin-bottom: 30px;
+                        margin-bottom: 35px;
+                        border-bottom: 4px solid #2e7d32;
+                        padding-bottom: 25px;
+                        background: linear-gradient(to right, #f1f8e9, #ffffff);
+                        border-radius: 20px;
+                        padding: 25px;
                     }
-                    .header h1 { 
-                        color: #2c3e50; 
+
+                    h1 {
+                        color: #1b5e20;
                         font-size: 2.8em;
-                        margin-bottom: 10px;
+                        margin-bottom: 15px;
+                        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
                         display: flex;
                         align-items: center;
                         justify-content: center;
                         gap: 15px;
                     }
-                    .header h2 {
-                        color: #3498db;
-                        font-size: 1.8em;
-                        margin-top: 0;
-                    }
-                    .badge {
+
+                    .subtitle {
+                        color: #2e7d32;
+                        font-size: 1.2em;
+                        font-weight: 500;
+                        background: #e8f5e9;
                         display: inline-block;
-                        padding: 5px 15px;
-                        border-radius: 20px;
-                        font-size: 0.8em;
-                        font-weight: bold;
-                        margin: 0 5px;
+                        padding: 10px 25px;
+                        border-radius: 50px;
+                        border: 2px solid #4caf50;
                     }
-                    .badge-spring {
-                        background: #6db33f;
-                        color: white;
+
+                    .dashboard {
+                        display: grid;
+                        grid-template-columns: 1fr 1.5fr;
+                        gap: 30px;
                     }
-                    .badge-jdbc {
-                        background: #00758f;
-                        color: white;
+
+                    @media (max-width: 1000px) {
+                        .dashboard {
+                            grid-template-columns: 1fr;
+                        }
                     }
-                    .badge-json {
-                        background: #f7df1e;
-                        color: black;
+
+                    .card {
+                        background: #ffffff;
+                        border-radius: 25px;
+                        padding: 30px;
+                        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.15);
+                        border: 2px solid #a5d6a7;
+                        transition: all 0.3s ease;
                     }
-                    .badge-rest {
-                        background: #ff6b6b;
-                        color: white;
+
+                    .card:hover {
+                        transform: translateY(-5px);
+                        box-shadow: 0 15px 30px rgba(46, 125, 50, 0.25);
+                        border-color: #2e7d32;
                     }
-                    .badge-oop {
-                        background: #9b59b6;
-                        color: white;
-                    }
-                    .badge-exception {
-                        background: #e74c3c;
-                        color: white;
-                    }
-                    
-                    .requirements {
-                        background: #f8f9fa;
-                        padding: 25px;
-                        border-radius: 15px;
-                        margin: 25px 0;
-                        border-left: 5px solid #3498db;
-                    }
-                    
-                    .requirements h3 {
-                        color: #2c3e50;
-                        margin-top: 0;
-                    }
-                    
-                    .requirements ul {
-                        padding-left: 20px;
-                    }
-                    
-                    .requirements li {
-                        margin: 10px 0;
-                        line-height: 1.5;
-                    }
-                    
-                    .requirements li.checked {
-                        list-style-type: "✅ ";
-                        color: #27ae60;
-                    }
-                    
-                    .section {
-                        margin: 40px 0;
-                        padding: 20px;
-                        background: white;
-                        border-radius: 15px;
-                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-                    }
-                    
-                    .section-title {
-                        color: #2c3e50;
-                        border-bottom: 2px solid #3498db;
-                        padding-bottom: 10px;
-                        margin-bottom: 20px;
+
+                    .card h2 {
+                        color: #1b5e20;
+                        margin-bottom: 25px;
+                        border-left: 6px solid #4caf50;
+                        padding-left: 18px;
+                        font-size: 1.8em;
                         display: flex;
                         align-items: center;
                         gap: 10px;
                     }
-                    
-                    .endpoint-container {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-                        gap: 20px;
-                        margin-top: 20px;
-                    }
-                    
-                    .endpoint { 
-                        background: #f8f9fa; 
-                        padding: 20px; 
-                        border-radius: 12px; 
-                        font-family: 'Courier New', monospace;
-                        border: 1px solid #e0e0e0;
-                        transition: all 0.3s ease;
-                    }
-                    
-                    .endpoint:hover {
-                        transform: translateY(-5px);
-                        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-                        border-color: #3498db;
-                    }
-                    
-                    .method {
-                        display: inline-block;
-                        padding: 5px 12px;
-                        border-radius: 6px;
-                        font-weight: bold;
-                        margin-right: 10px;
-                        font-size: 0.9em;
-                    }
-                    
-                    .method-get { background: #61affe; color: white; }
-                    .method-post { background: #49cc90; color: white; }
-                    .method-put { background: #fca130; color: white; }
-                    .method-delete { background: #f93e3e; color: white; }
-                    
-                    .endpoint-url {
-                        color: #3498db;
-                        font-weight: bold;
-                        word-break: break-all;
-                    }
-                    
-                    .endpoint-desc {
-                        color: #666;
-                        margin-top: 10px;
-                        font-family: 'Segoe UI', sans-serif;
-                        font-size: 0.95em;
-                        line-height: 1.5;
-                    }
-                    
-                    .form-box {
-                        background: #f8f9fa;
-                        padding: 25px;
-                        border-radius: 15px;
-                        margin: 30px 0;
-                        border: 2px solid #e0e0e0;
-                    }
-                    
+
                     .form-group {
-                        margin: 15px 0;
+                        margin-bottom: 20px;
                     }
-                    
-                    .form-group label {
+
+                    label {
                         display: block;
                         margin-bottom: 8px;
-                        font-weight: 600;
-                        color: #555;
+                        color: #1b5e20;
+                        font-weight: 700;
+                        font-size: 0.95em;
+                        letter-spacing: 0.5px;
                     }
-                    
-                    .form-group input, .form-group select {
+
+                    input, select {
                         width: 100%;
-                        padding: 12px;
-                        border: 2px solid #ddd;
-                        border-radius: 8px;
-                        font-size: 16px;
-                    }
-                    
-                    .form-group input:focus, .form-group select:focus {
-                        outline: none;
-                        border-color: #3498db;
-                    }
-                    
-                    .btn {
-                        display: inline-block;
-                        padding: 12px 24px;
-                        background: #3498db;
-                        color: white;
-                        text-decoration: none;
-                        border-radius: 8px;
-                        font-weight: bold;
-                        margin: 10px 5px;
+                        padding: 14px;
+                        border: 2.5px solid #c8e6c9;
+                        border-radius: 15px;
+                        font-size: 15px;
                         transition: all 0.3s;
+                        background: #fafdfa;
+                    }
+
+                    input:focus, select:focus {
+                        outline: none;
+                        border-color: #2e7d32;
+                        box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+                        background: white;
+                    }
+
+                    .btn {
+                        background: #2e7d32;
+                        color: white;
                         border: none;
-                        cursor: pointer;
+                        padding: 14px 28px;
+                        border-radius: 50px;
                         font-size: 16px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        margin-right: 12px;
+                        margin-bottom: 12px;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        border: 2px solid transparent;
                     }
-                    
+
                     .btn:hover {
-                        background: #2980b9;
-                        transform: translateY(-2px);
-                        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                        background: #1b5e20;
+                        transform: translateY(-3px);
+                        box-shadow: 0 8px 20px rgba(27, 94, 32, 0.4);
+                        border-color: #a5d6a7;
                     }
-                    
-                    .btn-success {
-                        background: #27ae60;
+
+                    .btn-green {
+                        background: #43a047;
                     }
-                    
-                    .btn-success:hover {
-                        background: #219653;
+
+                    .btn-red {
+                        background: #e53935;
                     }
-                    
-                    .code-block {
-                        background: #2c3e50;
-                        color: #ecf0f1;
-                        padding: 20px;
-                        border-radius: 10px;
+
+                    .btn-red:hover {
+                        background: #c62828;
+                    }
+
+                    .btn-blue {
+                        background: #1e88e5;
+                    }
+
+                    .btn-blue:hover {
+                        background: #1565c0;
+                    }
+
+                    .table-container {
                         overflow-x: auto;
-                        font-family: 'Courier New', monospace;
-                        margin: 20px 0;
+                        max-height: 450px;
+                        overflow-y: auto;
+                        border-radius: 18px;
+                        border: 2px solid #a5d6a7;
+                        background: white;
                     }
-                    
-                    .tech-stack {
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 10px;
-                        margin: 20px 0;
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
                     }
-                    
-                    .tech-item {
-                        background: #e8f4f8;
-                        padding: 10px 20px;
-                        border-radius: 25px;
+
+                    th {
+                        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+                        color: white;
+                        padding: 18px;
+                        text-align: left;
+                        position: sticky;
+                        top: 0;
+                        font-size: 1.1em;
+                    }
+
+                    td {
+                        padding: 16px;
+                        border-bottom: 1px solid #e8f5e9;
+                        color: #1b5e20;
+                    }
+
+                    tr:hover {
+                        background: #e8f5e9;
+                    }
+
+                    .badge {
+                        background: #4caf50;
+                        color: white;
+                        padding: 6px 14px;
+                        border-radius: 30px;
+                        font-size: 13px;
                         font-weight: 600;
-                        color: #2c3e50;
-                        border: 2px solid #3498db;
-                    }
-                    
-                    .status-indicator {
                         display: inline-block;
-                        width: 12px;
-                        height: 12px;
+                    }
+
+                    .response-area {
+                        background: #1a3b1a;
+                        color: #e8f5e9;
+                        padding: 25px;
+                        border-radius: 18px;
+                        margin-top: 25px;
+                        font-family: 'Courier New', monospace;
+                        white-space: pre-wrap;
+                        border: 3px solid #4caf50;
+                        font-size: 14px;
+                        line-height: 1.6;
+                        box-shadow: inset 0 0 15px rgba(0,0,0,0.3);
+                    }
+
+                    .api-status {
+                        display: inline-block;
+                        width: 16px;
+                        height: 16px;
+                        background: #4caf50;
                         border-radius: 50%;
-                        margin-right: 8px;
+                        margin-right: 10px;
+                        animation: pulse 1.8s infinite;
+                        box-shadow: 0 0 10px #4caf50;
                     }
-                    
-                    .status-green {
-                        background: #27ae60;
-                        box-shadow: 0 0 10px #27ae60;
+
+                    @keyframes pulse {
+                        0% { opacity: 1; transform: scale(1); }
+                        50% { opacity: 0.7; transform: scale(1.1); }
+                        100% { opacity: 1; transform: scale(1); }
                     }
-                    
-                    #message {
-                        margin-top: 20px;
-                        padding: 15px;
-                        border-radius: 10px;
-                        display: none;
-                        font-weight: bold;
+
+                    .tabs {
+                        display: flex;
+                        margin-bottom: 30px;
+                        gap: 15px;
+                        flex-wrap: wrap;
                     }
-                    
-                    .diagram {
+
+                    .tab {
+                        padding: 14px 32px;
+                        background: #f1f8e9;
+                        border: 2px solid #a5d6a7;
+                        border-radius: 50px;
+                        color: #1b5e20;
+                        font-size: 1.1em;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+
+                    .tab.active {
+                        background: #2e7d32;
+                        color: white;
+                        border-color: #1b5e20;
+                        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+                    }
+
+                    .tab:hover {
+                        background: #4caf50;
+                        color: white;
+                    }
+
+                    .endpoint-badge {
+                        background: #e8f5e9;
+                        padding: 8px 16px;
+                        border-radius: 30px;
+                        font-size: 13px;
+                        color: #1b5e20;
+                        border: 2px solid #4caf50;
+                        display: inline-block;
+                        margin: 6px;
+                        font-weight: 600;
+                        letter-spacing: 0.5px;
+                    }
+
+                    .zoo-stats {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                        gap: 20px;
+                        margin-bottom: 25px;
+                    }
+
+                    .stat-card {
+                        background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+                        padding: 20px;
+                        border-radius: 18px;
                         text-align: center;
-                        margin: 30px 0;
+                        border: 2px solid #81c784;
                     }
-                    
-                    .diagram img {
-                        max-width: 100%;
-                        border-radius: 10px;
-                        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+                    .stat-number {
+                        font-size: 2.2em;
+                        font-weight: 800;
+                        color: #1b5e20;
+                    }
+
+                    .stat-label {
+                        color: #2e7d32;
+                        font-weight: 600;
+                        margin-top: 8px;
+                    }
+
+                    .loading {
+                        display: inline-block;
+                        width: 20px;
+                        height: 20px;
+                        border: 3px solid #f3f3f3;
+                        border-top: 3px solid #2e7d32;
+                        border-radius: 50%;
+                        animation: spin 1s linear infinite;
+                    }
+
+                    @keyframes spin {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
                     }
                 </style>
             </head>
             <body>
                 <div class="container">
-                    <!-- Заголовок с явным указанием задания -->
-                    <div class="header">
-                        <h1>🦁 Zoo Management REST API</h1>
-                        <h2>Endterm Project Defence - Full Functionality REST API</h2>
-                        
-                        <div style="margin: 20px 0;">
-                            <span class="badge badge-spring">Spring Boot</span>
-                            <span class="badge badge-jdbc">JDBC</span>
-                            <span class="badge badge-json">JSON API</span>
-                            <span class="badge badge-rest">RESTful</span>
-                            <span class="badge badge-oop">OOP Principles</span>
-                            <span class="badge badge-exception">Exception Handling</span>
+                    <header>
+                        <h1>
+                            <span class="api-status"></span>
+                            🦁 Zoo Management System
+                        </h1>
+                        <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+                            <span class="subtitle">🐾 REST API CRUD Interface</span>
+                            <span class="badge">Version 1.0</span>
                         </div>
-                        
-                        <p style="font-size: 1.2em; color: #555;">
-                            <span class="status-indicator status-green"></span>
-                            <strong>API Status:</strong> Running on <a href="http://localhost:8080" style="color: #3498db;">http://localhost:8080</a>
-                        </p>
-                    </div>
-                    
-                    <!-- Раздел "Требования задания" -->
-                    <div class="section">
-                        <h2 class="section-title">📋 Assignment Requirements</h2>
-                        <div class="requirements">
-                            <h3>Project Defence Criteria (Fully Implemented ✅):</h3>
-                            <ul>
-                                <li class="checked"><strong>Subject Area:</strong> Zoo Management System (Animals, ZooKeepers, Zoo)</li>
-                                <li class="checked"><strong>REST API:</strong> Full CRUD operations with JSON request/response</li>
-                                <li class="checked"><strong>Database:</strong> PostgreSQL with JDBC connection</li>
-                                <li class="checked"><strong>Exception Handling:</strong> Global and specific exception handling with proper HTTP codes</li>
-                                <li class="checked"><strong>OOP Principles:</strong>
-                                    <ul style="margin-left: 20px;">
-                                        <li>✅ Encapsulation (private fields with getters)</li>
-                                        <li>✅ Inheritance (Animal → Mammal, Bird)</li>
-                                        <li>✅ Polymorphism (Animal.getSound() method)</li>
-                                        <li>✅ Abstraction (Abstract Animal class)</li>
-                                    </ul>
-                                </li>
-                                <li class="checked"><strong>Full Functionality:</strong> Complete CRUD for all entities</li>
-                            </ul>
+                    </header>
+
+                    <div class="zoo-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="animalCount">0</div>
+                            <div class="stat-label">🐘 Animals</div>
                         </div>
-                        
-                        <div class="tech-stack">
-                            <div class="tech-item">Java 17</div>
-                            <div class="tech-item">Spring Boot 2.7</div>
-                            <div class="tech-item">PostgreSQL</div>
-                            <div class="tech-item">JDBC</div>
-                            <div class="tech-item">REST API</div>
-                            <div class="tech-item">Maven</div>
-                            <div class="tech-item">JSON</div>
-                            <div class="tech-item">HTTP/HTTPS</div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="keeperCount">0</div>
+                            <div class="stat-label">🧑‍🌾 Keepers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="avgAge">0</div>
+                            <div class="stat-label">📊 Average Age</div>
                         </div>
                     </div>
-                    
-                    <!-- Диаграмма классов -->
-                    <div class="section">
-                        <h2 class="section-title">📊 OOP Class Diagram</h2>
-                        <div class="diagram">
-                            <div style="font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 10px; text-align: left;">
-                                <div style="color: #9b59b6; font-weight: bold;">┌─────────────────────────────────────┐</div>
-                                <div style="color: #9b59b6; font-weight: bold;">│        Abstract Class: Animal        │</div>
-                                <div style="color: #9b59b6; font-weight: bold;">├─────────────────────────────────────┤</div>
-                                <div style="margin-left: 20px;">
-                                    <div>- name: String</div>
-                                    <div>- species: String</div>
-                                    <div>- age: int</div>
-                                    <div>+ getSound(): String <span style="color: #666;">← abstract</span></div>
+
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('animals')">
+                            <span>🐘</span> Animals
+                        </button>
+                        <button class="tab" onclick="showTab('zookeepers')">
+                            <span>🧑‍🌾</span> Zoo Keepers
+                        </button>
+                        <button class="tab" onclick="showTab('api')">
+                            <span>📚</span> API Documentation
+                        </button>
+                    </div>
+
+                    <!-- Animals Tab -->
+                    <div id="animals-tab" class="dashboard">
+                        <div>
+                            <div class="card">
+                                <h2>
+                                    <span>➕</span> Add Animal
+                                </h2>
+                                <div class="form-group">
+                                    <label>📌 Animal Name</label>
+                                    <input type="text" id="animalName" placeholder="e.g. Leo">
                                 </div>
-                                <div style="color: #9b59b6; font-weight: bold;">└─────────────────────────────────────┘</div>
-                                <div style="text-align: center; margin: 10px;">↑ inheritance</div>
-                                <div style="display: flex; justify-content: center; gap: 40px; margin: 20px;">
-                                    <div>
-                                        <div style="color: #3498db; font-weight: bold;">┌─────────────┐</div>
-                                        <div style="color: #3498db; font-weight: bold;">│   Mammal    │</div>
-                                        <div style="color: #3498db; font-weight: bold;">├─────────────┤</div>
-                                        <div>+ getSound(): "Roar!"</div>
-                                        <div style="color: #3498db; font-weight: bold;">└─────────────┘</div>
-                                    </div>
-                                    <div>
-                                        <div style="color: #e74c3c; font-weight: bold;">┌─────────────┐</div>
-                                        <div style="color: #e74c3c; font-weight: bold;">│    Bird     │</div>
-                                        <div style="color: #e74c3c; font-weight: bold;">├─────────────┤</div>
-                                        <div>+ getSound(): "Tweet!"</div>
-                                        <div style="color: #e74c3c; font-weight: bold;">└─────────────┘</div>
-                                    </div>
+                                <div class="form-group">
+                                    <label>🔬 Species</label>
+                                    <input type="text" id="animalSpecies" placeholder="e.g. Lion">
                                 </div>
-                                <div style="color: #2c3e50; font-weight: bold; margin-top: 30px;">Database Tables:</div>
-                                <div style="margin-left: 20px;">
-                                    <div>📁 <strong>Animal</strong> (id, name, species, age, animal_type)</div>
-                                    <div>📁 <strong>ZooKeeper</strong> (id, name, employee_id)</div>
+                                <div class="form-group">
+                                    <label>📅 Age</label>
+                                    <input type="number" id="animalAge" placeholder="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>🐅 Type</label>
+                                    <select id="animalType">
+                                        <option value="Mammal">🐕 Mammal</option>
+                                        <option value="Bird">🦜 Bird</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-green" onclick="addAnimal()">
+                                    <span>✅</span> Add Animal
+                                </button>
+                                <button class="btn" onclick="loadAnimals()">
+                                    <span>🔄</span> Refresh List
+                                </button>
+                            </div>
+
+                            <div class="card">
+                                <h2>
+                                    <span>📝</span> Management
+                                </h2>
+                                <div class="form-group">
+                                    <label>✏️ Update Age</label>
+                                    <input type="text" id="updateAnimalName" placeholder="Animal name">
+                                    <input type="number" id="updateAnimalAge" placeholder="New age" style="margin-top: 10px;">
+                                </div>
+                                <button class="btn btn-blue" onclick="updateAnimalAge()">
+                                    <span>🔄</span> Update Age
+                                </button>
+                                <div class="form-group" style="margin-top: 25px;">
+                                    <label>🗑️ Delete Animal</label>
+                                    <input type="text" id="deleteAnimalName" placeholder="Animal name">
+                                </div>
+                                <button class="btn btn-red" onclick="deleteAnimal()">
+                                    <span>❌</span> Delete
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card">
+                                <h2>
+                                    <span>📋</span> Animals List
+                                </h2>
+                                <div class="table-container">
+                                    <table id="animalsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Species</th>
+                                                <th>Age</th>
+                                                <th>Type</th>
+                                                <th>Sound</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="animalsTableBody">
+                                            <tr>
+                                                <td colspan="6" style="text-align: center; padding: 30px;">
+                                                    <div class="loading" style="margin: 0 auto 10px;"></div>
+                                                    <br>Loading data...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Быстрые ссылки -->
-                    <div style="text-align: center; margin: 30px 0;">
-                        <a href="/api/animals" class="btn">🦁 View Animals</a>
-                        <a href="/api/zookeepers" class="btn">👨‍⚕️ View ZooKeepers</a>
-                        <button class="btn btn-success" onclick="testAllEndpoints()">🧪 Test All Endpoints</button>
-                    </div>
-                    
-                    <!-- Формы для тестирования -->
-                    <div class="form-box">
-                        <h2>➕ Add New Animal (JSON Request)</h2>
-                        <form id="animalForm">
-                            <div class="form-group">
-                                <label for="animalName">Name:</label>
-                                <input type="text" id="animalName" placeholder="Leo" required>
+
+                    <!-- ZooKeepers Tab -->
+                    <div id="zookeepers-tab" class="dashboard" style="display: none;">
+                        <div>
+                            <div class="card">
+                                <h2>
+                                    <span>➕</span> Add Zoo Keeper
+                                </h2>
+                                <div class="form-group">
+                                    <label>👤 Keeper Name</label>
+                                    <input type="text" id="keeperName" placeholder="e.g. John Smith">
+                                </div>
+                                <div class="form-group">
+                                    <label>🆔 Employee ID</label>
+                                    <input type="number" id="keeperEmployeeId" placeholder="12345">
+                                </div>
+                                <button class="btn btn-green" onclick="addZooKeeper()">
+                                    <span>✅</span> Add Keeper
+                                </button>
+                                <button class="btn" onclick="loadZooKeepers()">
+                                    <span>🔄</span> Refresh List
+                                </button>
                             </div>
-                            <div class="form-group">
-                                <label for="animalSpecies">Species:</label>
-                                <input type="text" id="animalSpecies" placeholder="Lion" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="animalType">Type:</label>
-                                <select id="animalType" required>
-                                    <option value="">Select type...</option>
-                                    <option value="Mammal">Mammal 🦁</option>
-                                    <option value="Bird">Bird 🦜</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="animalAge">Age:</label>
-                                <input type="number" id="animalAge" value="1" min="0" required>
-                            </div>
-                            <button type="button" class="btn btn-success" onclick="addAnimal()">Add Animal via POST /api/animals</button>
-                        </form>
-                    </div>
-                    
-                    <!-- Все эндпоинты -->
-                    <div class="section">
-                        <h2 class="section-title">🔌 REST API Endpoints</h2>
-                        <div class="endpoint-container">
-                            
-                            <!-- Animal Endpoints -->
-                            <div class="endpoint">
-                                <span class="method method-get">GET</span>
-                                <span class="endpoint-url">/api/animals</span>
-                                <div class="endpoint-desc">Get all animals from database (JSON array)</div>
-                            </div>
-                            
-                            <div class="endpoint">
-                                <span class="method method-get">GET</span>
-                                <span class="endpoint-url">/api/animals/{name}</span>
-                                <div class="endpoint-desc">Get specific animal by name. Returns 404 if not found</div>
-                            </div>
-                            
-                            <div class="endpoint">
-                                <span class="method method-post">POST</span>
-                                <span class="endpoint-url">/api/animals</span>
-                                <div class="endpoint-desc">Add new animal. Requires JSON body with name, species, type, age</div>
-                            </div>
-                            
-                            <div class="endpoint">
-                                <span class="method method-put">PUT</span>
-                                <span class="endpoint-url">/api/animals/{name}</span>
-                                <div class="endpoint-desc">Update animal age. Requires JSON: {"newAge": number}</div>
-                            </div>
-                            
-                            <div class="endpoint">
-                                <span class="method method-delete">DELETE</span>
-                                <span class="endpoint-url">/api/animals/{name}</span>
-                                <div class="endpoint-desc">Delete animal by name. Returns success message</div>
-                            </div>
-                            
-                            <!-- ZooKeeper Endpoints -->
-                            <div class="endpoint">
-                                <span class="method method-get">GET</span>
-                                <span class="endpoint-url">/api/zookeepers</span>
-                                <div class="endpoint-desc">Get all zookeepers from database</div>
-                            </div>
-                            
-                            <div class="endpoint">
-                                <span class="method method-post">POST</span>
-                                <span class="endpoint-url">/api/zookeepers</span>
-                                <div class="endpoint-desc">Add new zookeeper. Requires JSON: {"name": string, "employeeId": number}</div>
+                        </div>
+
+                        <div>
+                            <div class="card">
+                                <h2>
+                                    <span>📋</span> Zoo Keepers List
+                                </h2>
+                                <div class="table-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Employee ID</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="keepersTableBody">
+                                            <tr>
+                                                <td colspan="2" style="text-align: center; padding: 30px;">
+                                                    <div class="loading" style="margin: 0 auto 10px;"></div>
+                                                    <br>Loading data...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Примеры curl -->
-                    <div class="section">
-                        <h2 class="section-title">💻 API Testing Examples</h2>
-                        <div class="code-block">
-# Test with curl (Command Line):
-# 1. Get all animals
-curl -X GET http://localhost:8080/api/animals
 
-# 2. Add new animal (POST with JSON)
-curl -X POST http://localhost:8080/api/animals \\
-  -H "Content-Type: application/json" \\
-  -d '{"name":"Simba","species":"Lion","type":"Mammal","age":3}'
-
-# 3. Get specific animal
-curl -X GET http://localhost:8080/api/animals/Simba
-
-# 4. Update age (PUT)
-curl -X PUT http://localhost:8080/api/animals/Simba \\
-  -H "Content-Type: application/json" \\
-  -d '{"newAge":4}'
-
-# 5. Delete animal
-curl -X DELETE http://localhost:8080/api/animals/Simba
-
-# 6. Add zookeeper
-curl -X POST http://localhost:8080/api/zookeepers \\
-  -H "Content-Type: application/json" \\
-  -d '{"name":"John Doe","employeeId":1001}'
-                        </div>
-                        
-                        <div class="code-block">
-// Example JSON Request for POST /api/animals:
+                    <!-- API Documentation Tab -->
+                    <div id="api-tab" style="display: none;">
+                        <div class="card">
+                            <h2>
+                                <span>📚</span> API Endpoints
+                            </h2>
+                            <div style="display: grid; gap: 20px;">
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 18px;">
+                                    <h3 style="color: #1b5e20; margin-bottom: 20px;">🐘 Animals</h3>
+                                    <div class="endpoint-badge">GET /api/animals</div> - Get all animals<br>
+                                    <div class="endpoint-badge">GET /api/animals/{name}</div> - Find animal by name<br>
+                                    <div class="endpoint-badge">POST /api/animals</div> - Add new animal<br>
+                                    <div class="endpoint-badge">PUT /api/animals/{name}</div> - Update animal age<br>
+                                    <div class="endpoint-badge">DELETE /api/animals/{name}</div> - Delete animal<br>
+                                </div>
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 18px;">
+                                    <h3 style="color: #1b5e20; margin-bottom: 20px;">🧑‍🌾 Zoo Keepers</h3>
+                                    <div class="endpoint-badge">GET /api/zookeepers</div> - Get all keepers<br>
+                                    <div class="endpoint-badge">POST /api/zookeepers</div> - Add new keeper<br>
+                                </div>
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 18px;">
+                                    <h3 style="color: #1b5e20; margin-bottom: 20px;">📦 JSON Examples</h3>
+                                    <pre style="background: #1a3b1a; color: #e8f5e9; padding: 20px; border-radius: 12px;">
 {
-  "name": "Elephant",
-  "species": "African Elephant",
+  "name": "Leo",
+  "species": "Lion",
   "type": "Mammal",
-  "age": 10
+  "age": 5
 }
 
-// Example JSON Response from GET /api/animals:
-[
-  {
-    "name": "Leo",
-    "species": "Lion",
-    "age": 5
-  },
-  {
-    "name": "Polly",
-    "species": "Parrot", 
-    "age": 2
-  }
-]
-                        </div>
-                    </div>
-                    
-                    <!-- Информация о проекте -->
-                    <div class="section">
-                        <h2 class="section-title">📁 Project Structure</h2>
-                        <div style="font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 10px;">
-                            <div>📂 src/main/java/org/example/</div>
-                            <div style="margin-left: 20px;">
-                                <div>📄 ZooApplication.java <span style="color: #666;">← Spring Boot entry point</span></div>
-                                <div>📂 controller/</div>
-                                <div style="margin-left: 40px;">
-                                    <div>📄 HomeController.java <span style="color: #666;">← This page</span></div>
-                                    <div>📄 AnimalController.java <span style="color: #666;">← REST endpoints for animals</span></div>
-                                    <div>📄 ZooKeeperController.java <span style="color: #666;">← REST endpoints for zookeepers</span></div>
+{
+  "name": "John Smith",
+  "employeeId": 12345
+}</pre>
                                 </div>
-                                <div>📂 model/ <span style="color: #666;">← OOP classes (Animal, Mammal, Bird, ZooKeeper)</span></div>
-                                <div>📄 DB.java <span style="color: #666;">← JDBC database operations</span></div>
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 18px;">
+                                    <h3 style="color: #1b5e20; margin-bottom: 20px;">⚡ OOP Principles</h3>
+                                    <ul style="list-style-type: none; padding: 0;">
+                                        <li style="margin-bottom: 12px;">✅ <strong>Encapsulation</strong> - Private fields with getters</li>
+                                        <li style="margin-bottom: 12px;">✅ <strong>Inheritance</strong> - Animal → Mammal/Bird</li>
+                                        <li style="margin-bottom: 12px;">✅ <strong>Polymorphism</strong> - getSound() method</li>
+                                        <li style="margin-bottom: 12px;">✅ <strong>Abstraction</strong> - Abstract Animal class</li>
+                                    </ul>
+                                </div>
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 18px;">
+                                    <h3 style="color: #1b5e20; margin-bottom: 20px;">🔌 JDBC Connection</h3>
+                                    <pre style="background: #1a3b1a; color: #e8f5e9; padding: 20px; border-radius: 12px;">
+PostgreSQL Database: JAVA
+Tables: Animal, ZooKeeper
+CRUD operations via JDBC</pre>
+                                </div>
                             </div>
-                            <div>📂 src/main/resources/</div>
-                            <div style="margin-left: 20px;">
-                                <div>📄 application.properties <span style="color: #666;">← Spring configuration</span></div>
-                            </div>
-                            <div>📄 pom.xml <span style="color: #666;">← Maven dependencies</span></div>
                         </div>
                     </div>
-                    
-                    <!-- Сообщения -->
-                    <div id="message" style="margin-top: 20px; padding: 15px; border-radius: 10px; display: none;"></div>
-                    
-                    <!-- Статус API -->
-                    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #e8f4f8; border-radius: 15px;">
-                        <h3 style="color: #2c3e50; margin-top: 0;">✅ Project Successfully Meets All Requirements</h3>
-                        <p style="color: #555;">
-                            This Zoo Management System implements:
-                            <strong>REST API with JSON</strong> |
-                            <strong>JDBC Database Connection</strong> |
-                            <strong>Proper Exception Handling</strong> |
-                            <strong>All OOP Principles</strong>
-                        </p>
-                        <div style="margin-top: 20px;">
-                            <a href="https://github.com/yourusername/zoo-management-api" class="btn" target="_blank">📁 View Source Code</a>
-                            <a href="https://documenter.getpostman.com/view/..." class="btn btn-success" target="_blank">📚 API Documentation</a>
+
+                    <!-- Response Area -->
+                    <div style="margin-top: 30px;">
+                        <div class="card">
+                            <h2 style="display: flex; align-items: center; gap: 10px;">
+                                <span>📡</span> Server Response
+                                <span style="font-size: 14px; font-weight: normal; color: #2e7d32;" id="responseTime"></span>
+                            </h2>
+                            <div id="response" class="response-area">
+                                🟢 System ready. Execute your request...
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-                <!-- JavaScript для работы с API -->
+
                 <script>
-                    function addAnimal() {
-                        const animal = {
-                            name: document.getElementById('animalName').value,
-                            species: document.getElementById('animalSpecies').value,
-                            type: document.getElementById('animalType').value,
-                            age: parseInt(document.getElementById('animalAge').value)
-                        };
+                    // Show/hide tabs
+                    function showTab(tabName) {
+                        const tabs = document.querySelectorAll('.tab');
+                        tabs.forEach(t => t.classList.remove('active'));
                         
-                        if (!animal.name || !animal.species || !animal.type) {
-                            showMessage('❌ Please fill all fields', 'error');
+                        if (tabName === 'animals') {
+                            document.getElementById('animals-tab').style.display = 'grid';
+                            document.getElementById('zookeepers-tab').style.display = 'none';
+                            document.getElementById('api-tab').style.display = 'none';
+                            tabs[0].classList.add('active');
+                            loadAnimals();
+                        } else if (tabName === 'zookeepers') {
+                            document.getElementById('animals-tab').style.display = 'none';
+                            document.getElementById('zookeepers-tab').style.display = 'grid';
+                            document.getElementById('api-tab').style.display = 'none';
+                            tabs[1].classList.add('active');
+                            loadZooKeepers();
+                        } else if (tabName === 'api') {
+                            document.getElementById('animals-tab').style.display = 'none';
+                            document.getElementById('zookeepers-tab').style.display = 'none';
+                            document.getElementById('api-tab').style.display = 'block';
+                            tabs[2].classList.add('active');
+                        }
+                    }
+
+                    // Load animals on page load
+                    window.onload = function() {
+                        loadAnimals();
+                        loadZooKeepers();
+                    };
+
+                    // Load all animals
+                    function loadAnimals() {
+                        const tbody = document.getElementById('animalsTableBody');
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;"><div class="loading" style="margin: 0 auto 10px;"></div><br>Loading animals...</td></tr>';
+                        
+                        fetch('/api/animals')
+                            .then(response => response.json())
+                            .then(animals => {
+                                if (animals.length === 0) {
+                                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;">🐾 No animals found</td></tr>';
+                                    document.getElementById('animalCount').innerText = '0';
+                                    document.getElementById('avgAge').innerText = '0';
+                                    return;
+                                }
+                                
+                                let html = '';
+                                let totalAge = 0;
+                                
+                                animals.forEach(animal => {
+                                    totalAge += animal.age;
+                                    html += `<tr>
+                                        <td><strong>${animal.name}</strong></td>
+                                        <td>${animal.species}</td>
+                                        <td>${animal.age}</td>
+                                        <td><span class="badge">${animal.sound === 'Roar!' ? '🐕 Mammal' : '🦜 Bird'}</span></td>
+                                        <td>${animal.sound}</td>
+                                        <td>
+                                            <button class="btn" style="padding: 6px 12px; font-size: 12px;" onclick="fillUpdateForm('${animal.name}')">✏️ Edit</button>
+                                            <button class="btn btn-red" style="padding: 6px 12px; font-size: 12px;" onclick="deleteAnimalByName('${animal.name}')">❌</button>
+                                        </td>
+                                    </tr>`;
+                                });
+                                
+                                tbody.innerHTML = html;
+                                document.getElementById('animalCount').innerText = animals.length;
+                                document.getElementById('avgAge').innerText = (totalAge / animals.length).toFixed(1);
+                                showResponse('✅ Animals loaded successfully', 'success');
+                            })
+                            .catch(error => {
+                                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px; color: #e53935;">❌ Error loading animals</td></tr>';
+                                showResponse('❌ Error: ' + error.message, 'error');
+                            });
+                    }
+
+                    // Load all zoo keepers
+                    function loadZooKeepers() {
+                        const tbody = document.getElementById('keepersTableBody');
+                        
+                        fetch('/api/zookeepers')
+                            .then(response => response.json())
+                            .then(keepers => {
+                                if (keepers.length === 0) {
+                                    tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; padding: 30px;">🧑‍🌾 No keepers found</td></tr>';
+                                    document.getElementById('keeperCount').innerText = '0';
+                                    return;
+                                }
+                                
+                                let html = '';
+                                keepers.forEach(keeper => {
+                                    html += `<tr>
+                                        <td><strong>${keeper.name}</strong></td>
+                                        <td>${keeper.id}</td>
+                                    </tr>`;
+                                });
+                                
+                                tbody.innerHTML = html;
+                                document.getElementById('keeperCount').innerText = keepers.length;
+                            })
+                            .catch(error => {
+                                tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; padding: 30px; color: #e53935;">❌ Error loading keepers</td></tr>';
+                            });
+                    }
+
+                    // Add new animal
+                    function addAnimal() {
+                        const name = document.getElementById('animalName').value;
+                        const species = document.getElementById('animalSpecies').value;
+                        const age = document.getElementById('animalAge').value;
+                        const type = document.getElementById('animalType').value;
+
+                        if (!name || !species || !age) {
+                            showResponse('❌ Please fill all fields', 'error');
                             return;
                         }
-                        
+
+                        const animal = {
+                            name: name,
+                            species: species,
+                            type: type,
+                            age: parseInt(age)
+                        };
+
                         fetch('/api/animals', {
                             method: 'POST',
                             headers: {
@@ -608,86 +730,162 @@ curl -X POST http://localhost:8080/api/zookeepers \\
                             body: JSON.stringify(animal)
                         })
                         .then(response => {
-                            if (response.status === 400) {
-                                return response.text().then(text => { throw new Error(text); });
+                            if (!response.ok) {
+                                return response.text().then(text => { throw new Error(text) });
                             }
-                            if (!response.ok) throw new Error('HTTP ' + response.status);
                             return response.json();
                         })
                         .then(data => {
-                            showMessage('✅ Animal added successfully! ID: ' + data.name, 'success');
-                            document.getElementById('animalForm').reset();
+                            showResponse('✅ Animal added successfully: ' + data.name, 'success');
+                            loadAnimals();
+                            // Clear form
+                            document.getElementById('animalName').value = '';
+                            document.getElementById('animalSpecies').value = '';
+                            document.getElementById('animalAge').value = '';
                         })
                         .catch(error => {
-                            showMessage('❌ Error: ' + error.message, 'error');
+                            showResponse('❌ Error adding animal: ' + error.message, 'error');
                         });
                     }
-                    
-                    function testAllEndpoints() {
-                        showMessage('🧪 Testing all endpoints...', 'info');
-                        
-                        // Test GET /api/animals
-                        fetch('/api/animals')
-                            .then(response => {
-                                if (!response.ok) throw new Error('GET /api/animals failed');
-                                return response.json();
-                            })
-                            .then(data => {
-                                showMessage('✅ GET /api/animals: Success (' + data.length + ' animals)', 'success');
-                            })
-                            .catch(error => {
-                                showMessage('❌ GET /api/animals failed: ' + error.message, 'error');
-                            });
-                            
-                        // Test GET /api/zookeepers
-                        fetch('/api/zookeepers')
-                            .then(response => {
-                                if (!response.ok) throw new Error('GET /api/zookeepers failed');
-                                return response.json();
-                            })
-                            .then(data => {
-                                showMessage('✅ GET /api/zookeepers: Success (' + data.length + ' zookeepers)', 'success');
-                            })
-                            .catch(error => {
-                                showMessage('❌ GET /api/zookeepers failed: ' + error.message, 'error');
-                            });
-                    }
-                    
-                    function showMessage(text, type) {
-                        const messageDiv = document.getElementById('message');
-                        messageDiv.textContent = text;
-                        messageDiv.style.display = 'block';
-                        
-                        if (type === 'success') {
-                            messageDiv.style.backgroundColor = '#d4edda';
-                            messageDiv.style.color = '#155724';
-                            messageDiv.style.border = '1px solid #c3e6cb';
-                        } else if (type === 'error') {
-                            messageDiv.style.backgroundColor = '#f8d7da';
-                            messageDiv.style.color = '#721c24';
-                            messageDiv.style.border = '1px solid #f5c6cb';
-                        } else {
-                            messageDiv.style.backgroundColor = '#e8f4f8';
-                            messageDiv.style.color = '#004085';
-                            messageDiv.style.border = '1px solid #b8daff';
+
+                    // Update animal age
+                    function updateAnimalAge() {
+                        const name = document.getElementById('updateAnimalName').value;
+                        const newAge = document.getElementById('updateAnimalAge').value;
+
+                        if (!name || !newAge) {
+                            showResponse('❌ Please fill all fields', 'error');
+                            return;
                         }
-                        
-                        setTimeout(() => {
-                            messageDiv.style.display = 'none';
-                        }, 5000);
-                    }
-                    
-                    // Автоматическая проверка при загрузке
-                    window.onload = function() {
-                        fetch('/api/animals')
-                            .then(response => {
-                                if (!response.ok) throw new Error('API check failed');
-                                console.log('✅ API is working correctly');
+
+                        fetch('/api/animals/' + encodeURIComponent(name), {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                newAge: parseInt(newAge)
                             })
-                            .catch(error => {
-                                console.warn('⚠️ API check: ', error.message);
-                            });
-                    };
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.text().then(text => { throw new Error(text) });
+                            }
+                            return response.text();
+                        })
+                        .then(data => {
+                            showResponse('✅ ' + data, 'success');
+                            loadAnimals();
+                            // Clear form
+                            document.getElementById('updateAnimalName').value = '';
+                            document.getElementById('updateAnimalAge').value = '';
+                        })
+                        .catch(error => {
+                            showResponse('❌ Error updating age: ' + error.message, 'error');
+                        });
+                    }
+
+                    // Delete animal
+                    function deleteAnimal() {
+                        const name = document.getElementById('deleteAnimalName').value;
+
+                        if (!name) {
+                            showResponse('❌ Please enter animal name', 'error');
+                            return;
+                        }
+
+                        deleteAnimalByName(name);
+                        document.getElementById('deleteAnimalName').value = '';
+                    }
+
+                    function deleteAnimalByName(name) {
+                        fetch('/api/animals/' + encodeURIComponent(name), {
+                            method: 'DELETE'
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.text().then(text => { throw new Error(text) });
+                            }
+                            return response.text();
+                        })
+                        .then(data => {
+                            showResponse('✅ ' + data, 'success');
+                            loadAnimals();
+                        })
+                        .catch(error => {
+                            showResponse('❌ Error deleting animal: ' + error.message, 'error');
+                        });
+                    }
+
+                    // Add zoo keeper
+                    function addZooKeeper() {
+                        const name = document.getElementById('keeperName').value;
+                        const employeeId = document.getElementById('keeperEmployeeId').value;
+
+                        if (!name || !employeeId) {
+                            showResponse('❌ Please fill all fields', 'error');
+                            return;
+                        }
+
+                        const keeper = {
+                            name: name,
+                            employeeId: parseInt(employeeId)
+                        };
+
+                        fetch('/api/zookeepers', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(keeper)
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.text().then(text => { throw new Error(text) });
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            showResponse('✅ Keeper added successfully: ' + data.name, 'success');
+                            loadZooKeepers();
+                            // Clear form
+                            document.getElementById('keeperName').value = '';
+                            document.getElementById('keeperEmployeeId').value = '';
+                        })
+                        .catch(error => {
+                            showResponse('❌ Error adding keeper: ' + error.message, 'error');
+                        });
+                    }
+
+                    // Fill update form
+                    function fillUpdateForm(name) {
+                        document.getElementById('updateAnimalName').value = name;
+                        document.getElementById('updateAnimalAge').focus();
+                    }
+
+                    // Show response
+                    function showResponse(message, type) {
+                        const responseDiv = document.getElementById('response');
+                        const timeSpan = document.getElementById('responseTime');
+                        
+                        const now = new Date();
+                        const timeStr = now.toLocaleTimeString();
+                        timeSpan.innerText = '[' + timeStr + ']';
+                        
+                        if (type === 'error') {
+                            responseDiv.innerHTML = '🔴 ' + message;
+                            responseDiv.style.background = '#3b1a1a';
+                            responseDiv.style.borderColor = '#e53935';
+                        } else {
+                            responseDiv.innerHTML = '🟢 ' + message;
+                            responseDiv.style.background = '#1a3b1a';
+                            responseDiv.style.borderColor = '#4caf50';
+                        }
+                    }
+
+                    // Initial load
+                    loadAnimals();
+                    loadZooKeepers();
                 </script>
             </body>
             </html>
